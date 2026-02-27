@@ -41,6 +41,7 @@ masterPlay.addEventListener('click', ()=>{
     }
 })
 // Listen to events
+
 audioElement.addEventListener('timeupdate', ()=>{// This updates seekbar
     progress = parseInt((audioElement.currentTime/audioElement.duration)*100);
     myProgressBar.value = progress;
@@ -54,19 +55,19 @@ const makeAllPlays = ()=>{
         element.classList.add('fa-circle-play');
     })
 }
-Array.from(document.getElementsByClassName('playSong')).forEach((element)=>{
-    element.addEventListener('click', (e)=>{
-        makeAllPlays();
-        songIndex = parseInt(e.target.id)
-        e.target.classList.remove('fa-circle-play');
-        e.target.classList.add('fa-circle-pause');
-        audioElement.src = songs[songIndex].filePath;
-        masterSongName.innerText = songs[songIndex].songName;
-        audioElement.currentTime = 0;
-        audioElement.play();
-        gif.style.opacity = 1;
-        masterPlay.classList.remove('fa-circle-play');
-        masterPlay.classList.add('fa-circle-pause');
+Array.from(document.getElementsByClassName('playSong')).forEach((element)=>{// Convert all play buttons into an array and loop through them
+    element.addEventListener('click', (e)=>{// Add click event listener to each play button
+        makeAllPlays();// Reset all song play buttons to "play" icon
+        songIndex = parseInt(e.target.id)// Get index of clicked song from button ID
+        e.target.classList.remove('fa-circle-play');// Remove play icon from clicked button
+        e.target.classList.add('fa-circle-pause');// Add pause icon to clicked button
+        audioElement.src = songs[songIndex].filePath;// Load selected song audio file
+        masterSongName.innerText = songs[songIndex].songName;// Display selected song name
+        audioElement.currentTime = 0;// Start song from beginning
+        audioElement.play();// Play the selected song
+        gif.style.opacity = 1;// Show playing animation
+        masterPlay.classList.remove('fa-circle-play');// Update master play button to pause icon
+        masterPlay.classList.add('fa-circle-pause');// Show pause icon on master play button
     })
 });
 document.getElementById('next').addEventListener('click', ()=>{
